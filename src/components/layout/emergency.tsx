@@ -18,11 +18,11 @@ export function EmergencyNumbersList({ compact = false }: { compact?: boolean })
             <a
               href={telHref(n.number)}
               className={cn(
-                "group flex items-center gap-4 rounded-2xl bg-white p-4 ring-1 ring-sand-200 transition hover:ring-clay-500 focus-visible:ring-clay-500",
+                "group flex items-center gap-3 rounded-2xl bg-white p-3.5 ring-1 sm:gap-4 sm:p-4 ring-sand-200 transition hover:ring-clay-500 focus-visible:ring-clay-500",
                 compact && "p-3",
               )}
             >
-              <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-clay-50 text-clay-600">
+              <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-clay-50 text-clay-600 max-[399px]:hidden">
                 <Ico className="size-6" aria-hidden />
               </span>
               <span className="min-w-0 flex-1">
@@ -53,7 +53,7 @@ export function EmergencyButton({ className, size = "md" }: { className?: string
         )}
         aria-label="Emergency numbers"
       >
-        <Siren className="size-4.5" aria-hidden />
+        <Siren className="size-4.5 shrink-0" aria-hidden />
         <span>Emergency</span>
       </DialogTrigger>
       <DialogContent className="bg-sand-50">

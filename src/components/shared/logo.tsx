@@ -16,9 +16,9 @@ export function LogoMark({ className }: { className?: string }) {
 export function Logo({ className, inverted = false }: { className?: string; inverted?: boolean }) {
   return (
     <Link href="/" className={cn("group inline-flex items-center gap-2.5 rounded-lg", className)} aria-label="Mhinga — home">
-      <LogoMark className="transition-transform duration-300 group-hover:-rotate-3" />
-      <span className="flex flex-col leading-none">
-        <span className={cn("font-display text-[1.45rem] font-semibold tracking-tight", inverted ? "text-white" : "text-ink")}>Mhinga</span>
+      <LogoMark className="shrink-0 transition-transform duration-300 group-hover:-rotate-3 max-[359px]:size-8" />
+      <span className="flex min-w-0 flex-col leading-none">
+        <span className={cn("font-display text-[1.45rem] font-semibold tracking-tight max-[359px]:text-[1.25rem]", inverted ? "text-white" : "text-ink")}>Mhinga</span>
         <span className={cn("mt-0.5 text-[0.65rem] font-semibold tracking-[0.18em] uppercase", inverted ? "text-sand-200" : "text-muted")}>
           Limpopo
         </span>

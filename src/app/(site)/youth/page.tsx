@@ -41,12 +41,12 @@ export default async function YouthPage() {
             Mhinga <span className="text-amber-gold-400 italic">Youth</span> Hub
           </h1>
           <p className="mt-5 max-w-xl text-lg text-sand-200">Funding, first jobs, new skills and big ideas. Everything young people in Mhinga need to take the next step — in one place.</p>
-          <ul className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <ul className="mt-10 grid grid-cols-2 gap-2.5 sm:grid-cols-4 sm:gap-3">
             {tiles.map(({ label, href, icon: Ico }) => (
               <li key={label}>
-                <Link href={href} className="group flex h-full items-center gap-3 rounded-2xl bg-white/5 p-4 ring-1 ring-white/10 transition hover:-translate-y-0.5 hover:bg-white/10">
-                  <Ico className="size-6 shrink-0 text-amber-gold-400" aria-hidden />
-                  <span className="font-semibold text-white">{label}</span>
+                <Link href={href} className="group flex h-full min-w-0 items-center gap-2.5 max-[399px]:flex-col max-[399px]:items-start max-[399px]:gap-2 rounded-2xl bg-white/5 p-3 ring-1 ring-white/10 transition hover:-translate-y-0.5 hover:bg-white/10 sm:gap-3 sm:p-4">
+                  <Ico className="size-5 shrink-0 text-amber-gold-400 sm:size-6" aria-hidden />
+                  <span className="min-w-0 text-[0.9375rem] leading-snug font-semibold break-words hyphens-auto text-white sm:text-base">{label}</span>
                 </Link>
               </li>
             ))}

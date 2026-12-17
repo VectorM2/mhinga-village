@@ -30,7 +30,17 @@
     "@types/node": "^26.6.4",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
+    "postcss": "^8.5.35",
+    "postcss-logical": "^9.0.2",
+    "postcss-selector-parser": "^7.2.1",
     "tailwindcss": "^4.3.3",
     "typescript": "^5.9.3"
-  }
+  },
+  "browserslist": [
+    "chrome >= 69",
+    "android >= 69",
+    "safari >= 12.2",
+    "ios_saf >= 12.2",
+    "firefox >= 78"
+  ]
 }
