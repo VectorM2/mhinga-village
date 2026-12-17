@@ -61,7 +61,7 @@ export function ServicesDirectory({ services, initialCategory }: { services: Ser
   const present = [...new Set(services.map((s) => s.category))];
   return (
     <div>
-      <div className="mb-6 space-y-4">
+      <div className="mb-6 space-y-3 sm:space-y-4">
         <SearchInput value={f.query} onChange={f.setQuery} placeholder="Search clinics, helplines, offices…" label="services" className="max-w-xl" />
         <CategoryFilter options={options(serviceCategoryMeta, present, f.countFor)} value={f.category} onChange={f.setCategory} totalCount={services.length} />
       </div>
@@ -91,7 +91,7 @@ export function SchoolsDirectory({ schools, initialCategory }: { schools: School
   const present = [...new Set(schools.map((s) => s.type))];
   return (
     <div>
-      <div className="mb-6 space-y-4">
+      <div className="mb-6 space-y-3 sm:space-y-4">
         <SearchInput value={f.query} onChange={f.setQuery} placeholder="Search schools by name or area…" label="schools" className="max-w-xl" />
         <CategoryFilter options={options(meta, present, f.countFor)} value={f.category} onChange={f.setCategory} totalCount={schools.length} label="Filter by school type" />
       </div>
@@ -123,7 +123,7 @@ export function OpportunitiesDirectory({ opportunities, initialCategory, initial
   const present = [...new Set(opportunities.map((o) => o.category))];
   return (
     <div>
-      <div className="mb-6 space-y-4">
+      <div className="mb-6 space-y-3 sm:space-y-4">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
           <SearchInput value={f.query} onChange={f.setQuery} placeholder="Search bursaries, jobs, learnerships…" label="opportunities" className="w-full max-w-xl" />
           <label className="inline-flex cursor-pointer items-center gap-2 text-sm font-medium text-charcoal-700">
@@ -161,14 +161,15 @@ export function NewsDirectory({ articles, initialCategory }: { articles: NewsArt
   const allCategories = Object.keys(newsCategoryMeta);
   return (
     <div>
-      <div className="mb-8 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+      {/* Search first on phones (same order as the other directories); side by side on desktop. */}
+      <div className="mb-8 flex flex-col gap-3 sm:gap-4 lg:flex-row-reverse lg:items-center lg:justify-between">
+        <SearchInput value={f.query} onChange={f.setQuery} placeholder="Search articles…" label="news" className="w-full lg:max-w-xs" />
         <CategoryFilter
           options={allCategories.map((k) => ({ value: k, label: newsCategoryMeta[k as keyof typeof newsCategoryMeta], count: f.countFor(k) }))}
           value={f.category}
           onChange={f.setCategory}
           totalCount={articles.length}
         />
-        <SearchInput value={f.query} onChange={f.setQuery} placeholder="Search articles…" label="news" className="w-full lg:max-w-xs" />
       </div>
       {f.results.length ? (
         <div className={grid}>
@@ -237,7 +238,7 @@ export function BusinessesDirectory({ businesses, initialCategory }: { businesse
   });
   return (
     <div>
-      <div className="mb-6 space-y-4">
+      <div className="mb-6 space-y-3 sm:space-y-4">
         <SearchInput value={f.query} onChange={f.setQuery} placeholder="Search for a plumber, salon, mechanic…" label="businesses" className="max-w-xl" />
         <CategoryFilter options={(Object.keys(businessCategoryMeta) as Business["category"][]).map((k) => ({ value: k, label: businessCategoryMeta[k], count: f.countFor(k) }))} value={f.category} onChange={f.setCategory} totalCount={businesses.length} />
       </div>
@@ -265,7 +266,7 @@ export function PlacesDirectory({ places, initialCategory, map }: { places: Dire
   });
   return (
     <div>
-      <div className="mb-6 space-y-4">
+      <div className="mb-6 space-y-3 sm:space-y-4">
         <SearchInput value={f.query} onChange={f.setQuery} placeholder="Search places…" label="places" className="max-w-xl" />
         <CategoryFilter options={(Object.keys(placeCategoryMeta) as DirectoryPlace["category"][]).map((k) => ({ value: k, label: placeCategoryMeta[k], count: f.countFor(k) }))} value={f.category} onChange={f.setCategory} totalCount={places.length} />
       </div>

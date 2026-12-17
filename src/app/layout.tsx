@@ -41,6 +41,10 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en-ZA">
+      <head>
+        {/* Adds flex-gap spacing in old mobile WebViews (e.g. app wrappers); no-op elsewhere. */}
+        <script src="/flex-gap-polyfill.js" defer />
+      </head>
       <body className="min-h-dvh">{children}</body>
     </html>
   );

@@ -117,8 +117,13 @@ export function CategoryFilter({
 }) {
   const all: FilterOption = { value: "all", label: allLabel, count: totalCount };
   return (
-    <div role="group" aria-label={label} className="-mx-4 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:px-0">
-      <div className="flex w-max gap-2 sm:w-auto sm:flex-wrap">
+    <div
+      role="group"
+      aria-label={label}
+      // On phones the chips scroll sideways; the faded edges hint that there are more.
+      className="-mx-4 overflow-x-auto px-4 py-1 [scrollbar-width:none] [-webkit-mask-image:linear-gradient(90deg,transparent,#000_16px,#000_calc(100%-24px),transparent)] [mask-image:linear-gradient(90deg,transparent,#000_16px,#000_calc(100%-24px),transparent)] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:px-0 sm:[-webkit-mask-image:none] sm:[mask-image:none]"
+    >
+      <div className="flex w-max gap-2 pr-4 sm:w-auto sm:flex-wrap sm:pr-0">
         {[all, ...options].map((o) => {
           const active = value === o.value;
           return (
@@ -128,12 +133,12 @@ export function CategoryFilter({
               aria-pressed={active}
               onClick={() => onChange(o.value)}
               className={cn(
-                "inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full px-4 text-sm font-semibold whitespace-nowrap transition",
+                "inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full px-3.5 text-[0.8125rem] font-semibold whitespace-nowrap transition sm:h-10 sm:px-4 sm:text-sm",
                 active ? "bg-charcoal-900 text-white shadow-sm" : "bg-white text-charcoal-700 ring-1 ring-sand-300 hover:bg-sand-100",
               )}
             >
               {o.label}
-              {o.count !== undefined && <span className={cn("rounded-full px-1.5 text-xs", active ? "bg-white/20" : "bg-sand-100 text-muted")}>{o.count}</span>}
+              {o.count !== undefined && <span className={cn("inline-grid h-5 min-w-5 place-items-center rounded-full px-1.5 text-[0.6875rem] leading-none font-bold tabular-nums", active ? "bg-white/20" : "bg-sand-100 text-muted")}>{o.count}</span>}
             </button>
           );
         })}

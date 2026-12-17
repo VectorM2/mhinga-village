@@ -94,8 +94,8 @@ export function Navbar() {
       <a href="#main" className="sr-only z-50 rounded-full bg-bush-700 px-4 py-2 text-white focus:not-sr-only focus:absolute focus:top-3 focus:left-3">
         Skip to content
       </a>
-      <nav aria-label="Main" className="container-page flex h-16 items-center justify-between gap-4 lg:h-[4.5rem]">
-        <Logo />
+      <nav aria-label="Main" className="container-page flex h-16 items-center justify-between gap-3 lg:h-[4.5rem]">
+        <Logo className="min-w-0 shrink" />
 
         <ul className="hidden items-center lg:flex xl:gap-0.5">
           {mainNav.map((g) =>
@@ -118,11 +118,12 @@ export function Navbar() {
           )}
         </ul>
 
-        <div className="flex items-center gap-1.5 sm:gap-2">
+        <div className="flex shrink-0 items-center gap-1 sm:gap-2">
           <Link href="/search" className="hidden size-10 place-items-center sm:grid rounded-full text-charcoal-700 transition hover:bg-sand-100 hover:text-ink" aria-label="Search">
             <Search className="size-5" aria-hidden />
           </Link>
-          <EmergencyButton size="sm" className="max-[340px]:px-2.5 max-[340px]:[&>span]:sr-only" />
+          {/* Under 400px wide the label is hidden and the button becomes a round siren icon. */}
+          <EmergencyButton size="sm" className="max-[399px]:size-10 max-[399px]:justify-center max-[399px]:px-0 max-[399px]:[&>span]:sr-only" />
           <Dialog open={menuOpen} onOpenChange={setMenuOpen}>
             <DialogPrimitive.Trigger className="grid size-10 place-items-center rounded-full text-ink transition hover:bg-sand-100 lg:hidden" aria-label="Open menu">
               <Menu className="size-6" aria-hidden />
