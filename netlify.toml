@@ -1,0 +1,20 @@
+# Netlify config for the Mhinga Next.js site.
+#
+# This is a Next.js (App Router) app, NOT a Vite/CRA single-page app.
+# Netlify's Next.js runtime (auto-installed) serves /_next/static/* files
+# itself, so do NOT add an SPA rule like "/* /index.html 200" here or in a
+# _redirects file: that rewrites CSS/JS requests to HTML (MIME text/html)
+# and the app renders unstyled, especially inside WebView wrappers like Twinr.
+
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Hashed build assets never change, so cache them forever.
+[[headers]]
+  for = "/_next/static/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
